@@ -1,0 +1,58 @@
+{
+	"name": "df_drivers_silver",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "sqlformulauno8846535",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Silver"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "driver_id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "driver_ref",
+				"type": "nvarchar"
+			},
+			{
+				"name": "permanent_number",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "driver_code",
+				"type": "varchar"
+			},
+			{
+				"name": "forename",
+				"type": "nvarchar"
+			},
+			{
+				"name": "surname",
+				"type": "nvarchar"
+			},
+			{
+				"name": "date_of_birth",
+				"type": "date"
+			},
+			{
+				"name": "nationality",
+				"type": "nvarchar"
+			},
+			{
+				"name": "url",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "silver",
+			"table": "drivers"
+		}
+	}
+}

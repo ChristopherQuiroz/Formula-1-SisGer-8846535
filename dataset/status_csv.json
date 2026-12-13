@@ -6,7 +6,7 @@
 			"type": "LinkedServiceReference"
 		},
 		"folder": {
-			"name": "Bronze/CSV"
+			"name": "Bronze"
 		},
 		"annotations": [],
 		"type": "DelimitedText",
