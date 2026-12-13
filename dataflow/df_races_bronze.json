@@ -1,0 +1,131 @@
+{
+	"name": "df_races_bronze",
+	"properties": {
+		"folder": {
+			"name": "Bronze"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "races_csv",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "df_races_bronze",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "select1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          raceId as string,",
+				"          year as string,",
+				"          round as string,",
+				"          circuitId as string,",
+				"          name as string,",
+				"          date as string,",
+				"          time as string,",
+				"          url as string,",
+				"          fp1_date as string,",
+				"          fp1_time as string,",
+				"          fp2_date as string,",
+				"          fp2_time as string,",
+				"          fp3_date as string,",
+				"          fp3_time as string,",
+				"          quali_date as string,",
+				"          quali_time as string,",
+				"          sprint_date as string,",
+				"          sprint_time as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> source1",
+				"source1 derive(raceId = trim(raceId),",
+				"          year = trim(year),",
+				"          round = trim(round),",
+				"          circuitId = trim(circuitId),",
+				"          name = initCap(trim(name)),",
+				"          date = toString(\r",
+				"    case(\r",
+				"        regexMatch(trim(date), `^[0-9]{4}-[0-9]{2}-[0-9]{2}$`), toDate(trim(date), 'yyyy-MM-dd'),\r",
+				"        regexMatch(trim(date), `^[0-9]{4}/[0-9]{2}/[0-9]{2}$`), toDate(trim(date), 'yyyy/MM/dd'),\r",
+				"        regexMatch(trim(date), `^[0-9]{2}/[0-9]{2}/[0-9]{4}$`), toDate(trim(date), 'dd/MM/yyyy'),\r",
+				"        regexMatch(trim(date), `^[0-9]{2}-[0-9]{2}-[0-9]{4}$`), toDate(trim(date), 'MM-dd-yyyy'),\r",
+				"        regexMatch(trim(date), `^[0-9]{2}-[A-Za-z]{3}-[0-9]{4}$`), toDate(trim(date), 'dd-MMM-yyyy'),\r",
+				"        toDate(null())\r",
+				"    ),\r",
+				"    'yyyy-MM-dd'\r",
+				"),",
+				"          url = trim(url)) ~> derivedColumn1",
+				"derivedColumn1 select(mapColumn(",
+				"          raceId,",
+				"          year,",
+				"          round,",
+				"          circuitId,",
+				"          name,",
+				"          date,",
+				"          time,",
+				"          url",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> select1",
+				"select1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          raceId as string,",
+				"          year as string,",
+				"          round as string,",
+				"          circuitId as string,",
+				"          name as string,",
+				"          date as string,",
+				"          time as string,",
+				"          url as string,",
+				"          fp1_date as string,",
+				"          fp1_time as string,",
+				"          fp2_date as string,",
+				"          fp2_time as string,",
+				"          fp3_date as string,",
+				"          fp3_time as string,",
+				"          quali_date as string,",
+				"          quali_time as string,",
+				"          sprint_date as string,",
+				"          sprint_time as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          raceId,",
+				"          year,",
+				"          round,",
+				"          circuitId,",
+				"          name,",
+				"          date,",
+				"          time,",
+				"          url",
+				"     )) ~> sink1"
+			]
+		}
+	}
+}

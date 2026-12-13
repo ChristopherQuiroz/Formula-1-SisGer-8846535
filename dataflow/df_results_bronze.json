@@ -1,0 +1,131 @@
+{
+	"name": "df_results_bronze",
+	"properties": {
+		"folder": {
+			"name": "Bronze"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "results_csv",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "df_results_bronze",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "split1"
+				},
+				{
+					"name": "aggregate1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          resultId as string,",
+				"          raceId as string,",
+				"          driverId as string,",
+				"          constructorId as string,",
+				"          number as string,",
+				"          grid as string,",
+				"          position as string,",
+				"          positionText as string,",
+				"          positionOrder as string,",
+				"          points as string,",
+				"          laps as string,",
+				"          time as string,",
+				"          milliseconds as string,",
+				"          fastestLap as string,",
+				"          rank as string,",
+				"          fastestLapTime as string,",
+				"          fastestLapSpeed as string,",
+				"          statusId as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> source1",
+				"source1 derive(resultId = trim(resultId),",
+				"          raceId = trim(raceId),",
+				"          driverId = trim(driverId),",
+				"          constructorId = trim(constructorId),",
+				"          grid = trim(grid),",
+				"          positionText = upper(trim(positionText)),",
+				"          points = iif(toDouble(trim(points)) < 0, toString(null()), toString(toDouble(trim(points)), '0.00')),",
+				"          positionOrder = trim(positionOrder),",
+				"          laps = trim(laps),",
+				"          milliseconds = iif(toLong(trim(milliseconds)) >= 100000, trim(milliseconds), toString(null())),",
+				"          statusId = trim(statusId),",
+				"          each(match(in(['number','position','time','fastestLap','rank','fastestLapTime','fastestLapSpeed'], name)), $$ = iif(isNull($$) || trim($$) == '' || trim($$) == '\\\\N', toString(null()), trim($$)))) ~> derivedColumn1",
+				"derivedColumn1 split(raceId == '99999' || driverId == '99999' || constructorId == '99999',",
+				"     disjoint: false) ~> split1@(Rechazados, Validos)",
+				"split1@Validos aggregate(groupBy(resultId),",
+				"     each(match(name != 'resultId'), $$ = first($$))) ~> aggregate1",
+				"aggregate1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          resultId as string,",
+				"          raceId as string,",
+				"          driverId as string,",
+				"          constructorId as string,",
+				"          number as string,",
+				"          grid as string,",
+				"          position as string,",
+				"          positionText as string,",
+				"          positionOrder as string,",
+				"          points as string,",
+				"          laps as string,",
+				"          time as string,",
+				"          milliseconds as string,",
+				"          fastestLap as string,",
+				"          rank as string,",
+				"          fastestLapTime as string,",
+				"          fastestLapSpeed as string,",
+				"          statusId as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          resultId,",
+				"          raceId,",
+				"          driverId,",
+				"          constructorId,",
+				"          number,",
+				"          grid,",
+				"          position,",
+				"          positionText,",
+				"          positionOrder,",
+				"          points,",
+				"          laps,",
+				"          time,",
+				"          milliseconds,",
+				"          fastestLap,",
+				"          rank,",
+				"          fastestLapTime,",
+				"          fastestLapSpeed,",
+				"          statusId",
+				"     )) ~> sink1"
+			]
+		}
+	}
+}
