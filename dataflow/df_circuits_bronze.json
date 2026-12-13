@@ -1,0 +1,94 @@
+{
+	"name": "df_circuits_bronze",
+	"properties": {
+		"folder": {
+			"name": "Bronze"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "circuits_csv",
+						"type": "DatasetReference"
+					},
+					"name": "dataset"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "df_circuits_silver",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          circuitId as string,",
+				"          circuitRef as string,",
+				"          name as string,",
+				"          location as string,",
+				"          country as string,",
+				"          lat as string,",
+				"          lng as string,",
+				"          alt as string,",
+				"          url as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> dataset",
+				"dataset derive(circuitId = toInteger(circuitId),",
+				"          circuitRef = lower(trim(circuitRef)),",
+				"          name = reduce(split(initCap(trim(name)), '-'), '', #acc + '-' + upper(left(#item, 1)) + substring(#item, 2), substring(#result, 2)),",
+				"          location = reduce(split(initCap(trim(location)), '-'), '', #acc + '-' + upper(left(#item, 1)) + substring(#item, 2), substring(#result, 2)),",
+				"          country = case(\r",
+				"    upper(trim(country)) == 'UK', 'UK', upper(trim(country)) == 'UAE', 'UAE', upper(trim(country)) == 'USA' || upper(trim(country)) == 'UNITED STATES', \r",
+				"    'USA', \r",
+				"    initCap(trim(country)) \r",
+				"),",
+				"          lat = toDecimal(round(toDouble(lat), 2), 9, 2),",
+				"          lng = toDecimal(round(toDouble(lng), 2), 9, 2),",
+				"          alt = toInteger(trim(alt))) ~> derivedColumn1",
+				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          circuit_id as integer,",
+				"          circuit_ref as string,",
+				"          name as string,",
+				"          location as string,",
+				"          country as string,",
+				"          latitude as decimal(10,6),",
+				"          longitude as decimal(10,6),",
+				"          altitude_m as integer,",
+				"          url as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          circuit_id = circuitId,",
+				"          circuit_ref = circuitRef,",
+				"          name,",
+				"          location,",
+				"          country,",
+				"          latitude = lat,",
+				"          longitude = lng,",
+				"          altitude_m = alt,",
+				"          url",
+				"     )) ~> sink1"
+			]
+		}
+	}
+}
