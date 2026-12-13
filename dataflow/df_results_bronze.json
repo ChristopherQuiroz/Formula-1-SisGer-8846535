@@ -33,6 +33,9 @@
 				},
 				{
 					"name": "aggregate1"
+				},
+				{
+					"name": "split2"
 				}
 			],
 			"scriptLines": [
@@ -70,11 +73,13 @@
 				"          laps = trim(laps),",
 				"          milliseconds = iif(toLong(trim(milliseconds)) >= 100000, trim(milliseconds), toString(null())),",
 				"          statusId = trim(statusId),",
-				"          each(match(in(['number','position','time','fastestLap','rank','fastestLapTime','fastestLapSpeed'], name)), $$ = iif(isNull($$) || trim($$) == '' || trim($$) == '\\\\N', toString(null()), trim($$)))) ~> derivedColumn1",
+				"          each(match(in(['number','position','time','fastestLap','rank','fastestLapTime','fastestLapSpeed'],name)), $$ = iif(isNull($$) || trim($$) == '' || trim($$) == '\\\\N', toString(null()), trim($$)))) ~> derivedColumn1",
 				"derivedColumn1 split(raceId == '99999' || driverId == '99999' || constructorId == '99999',",
 				"     disjoint: false) ~> split1@(Rechazados, Validos)",
-				"split1@Validos aggregate(groupBy(resultId),",
-				"     each(match(name != 'resultId'), $$ = first($$))) ~> aggregate1",
+				"split2@ValidosPuntos aggregate(groupBy(resultId),",
+				"     each(match(name!='resultId'), $$ = first($$))) ~> aggregate1",
+				"split1@Validos split(toDouble(points) >= 0,",
+				"     disjoint: false) ~> split2@(ValidosPuntos, RechazadosPuntos)",
 				"aggregate1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",

@@ -1,0 +1,106 @@
+{
+	"name": "df_races_silver",
+	"properties": {
+		"folder": {
+			"name": "Silver"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "df_races_bronze",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "df_races_silver",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          raceId as string,",
+				"          year as string,",
+				"          round as string,",
+				"          circuitId as string,",
+				"          name as string,",
+				"          date as string,",
+				"          time as string,",
+				"          url as string,",
+				"          fp1_date as string,",
+				"          fp1_time as string,",
+				"          fp2_date as string,",
+				"          fp2_time as string,",
+				"          fp3_date as string,",
+				"          fp3_time as string,",
+				"          quali_date as string,",
+				"          quali_time as string,",
+				"          sprint_date as string,",
+				"          sprint_time as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> source1",
+				"source1 derive(raceId = toInteger(raceId),",
+				"          year = toInteger(year),",
+				"          round = toInteger(round),",
+				"          circuitId = toInteger(circuitId),",
+				"          date = toDate(date, 'yyyy-MM-dd'),",
+				"          time = toTimestamp(time, 'H:mm:ss')) ~> derivedColumn1",
+				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          race_id as integer,",
+				"          season_year as integer,",
+				"          round_number as integer,",
+				"          circuit_id as integer,",
+				"          name as string,",
+				"          race_date as date,",
+				"          race_time_utc as timestamp,",
+				"          url as string,",
+				"          fp1_date as date,",
+				"          fp1_time as timestamp,",
+				"          fp2_date as date,",
+				"          fp2_time as timestamp,",
+				"          fp3_date as date,",
+				"          fp3_time as timestamp,",
+				"          quali_date as date,",
+				"          quali_time as timestamp,",
+				"          sprint_date as date,",
+				"          sprint_time as timestamp",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          race_id = raceId,",
+				"          season_year = year,",
+				"          round_number = round,",
+				"          circuit_id = circuitId,",
+				"          name,",
+				"          race_date = date,",
+				"          race_time_utc = time,",
+				"          url",
+				"     )) ~> sink1"
+			]
+		}
+	}
+}
