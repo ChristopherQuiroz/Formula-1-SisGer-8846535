@@ -4,7 +4,7 @@
 		"activities": [
 			{
 				"name": "Script1",
-				"description": "DELETE FROM silver.pit_stops;\nDELETE FROM silver.results;\nDELETE FROM silver.races;\nDELETE FROM silver.circuits;\nDELETE FROM silver.constructors;\nDELETE FROM silver.drivers;\nDELETE FROM silver.status;\nDELETE FROM silver.quarantine_results;",
+				"description": "",
 				"type": "Script",
 				"dependsOn": [],
 				"policy": {
@@ -15,8 +15,17 @@
 					"secureInput": false
 				},
 				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "sqlformulauno8846535",
+					"type": "LinkedServiceReference"
+				},
 				"typeProperties": {
-					"scripts": [],
+					"scripts": [
+						{
+							"type": "Query",
+							"text": "DELETE FROM silver.pit_stops;\nDELETE FROM silver.results;\nDELETE FROM silver.races;\nDELETE FROM silver.circuits;\nDELETE FROM silver.constructors;\nDELETE FROM silver.drivers;\nDELETE FROM silver.status;\nDELETE FROM silver.quarantine_results;"
+						}
+					],
 					"scriptBlockExecutionTimeout": "02:00:00"
 				}
 			},
