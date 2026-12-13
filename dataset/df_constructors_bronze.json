@@ -1,0 +1,40 @@
+{
+	"name": "df_constructors_bronze",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "sqlformulauno8846535",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Bronze/Database"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "constructorId",
+				"type": "varchar"
+			},
+			{
+				"name": "constructorRef",
+				"type": "varchar"
+			},
+			{
+				"name": "name",
+				"type": "varchar"
+			},
+			{
+				"name": "nationality",
+				"type": "varchar"
+			},
+			{
+				"name": "url",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "constructors"
+		}
+	}
+}

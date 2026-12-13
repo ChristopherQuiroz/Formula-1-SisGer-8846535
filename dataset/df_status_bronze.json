@@ -1,0 +1,29 @@
+{
+	"name": "df_status_bronze",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "sqlformulauno8846535",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Bronze/Database"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "status_id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "status_description",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "silver",
+			"table": "status"
+		}
+	}
+}
