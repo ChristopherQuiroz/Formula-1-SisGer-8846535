@@ -17,6 +17,10 @@
 			],
 			"sinks": [
 				{
+					"dataset": {
+						"referenceName": "df_circuits_bronze",
+						"type": "DatasetReference"
+					},
 					"name": "sink1"
 				}
 			],
@@ -54,20 +58,36 @@
 				"          alt = toString(toDouble(trim(alt)), '0.00')) ~> derivedColumn1",
 				"derivedColumn1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
+				"     input(",
+				"          circuitId as string,",
+				"          circuitRef as string,",
+				"          name as string,",
+				"          location as string,",
+				"          country as string,",
+				"          lat as string,",
+				"          lng as string,",
+				"          alt as string,",
+				"          url as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
 				"     mapColumn(",
-				"          circuit_id = circuitId,",
-				"          circuit_ref = circuitRef,",
+				"          circuitId,",
+				"          circuitRef,",
 				"          name,",
 				"          location,",
 				"          country,",
-				"          latitude = lat,",
-				"          longitude = lng,",
-				"          altitude_m = alt,",
+				"          lat,",
+				"          lng,",
+				"          alt,",
 				"          url",
-				"     ),",
-				"     format: 'table') ~> sink1"
+				"     )) ~> sink1"
 			]
 		}
 	}

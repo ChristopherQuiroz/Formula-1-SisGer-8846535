@@ -1,0 +1,84 @@
+{
+	"name": "df_constructors_bronze",
+	"properties": {
+		"folder": {
+			"name": "Bronze"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "constructors_csv",
+						"type": "DatasetReference"
+					},
+					"name": "csv"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "df_constructors_bronze",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          constructorId as string,",
+				"          constructorRef as string,",
+				"          name as string,",
+				"          nationality as string,",
+				"          url as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> csv",
+				"csv derive(constructorId = trim(constructorId),",
+				"          constructorRef = lower(trim(constructorRef)),",
+				"          name = case(\r",
+				"    lower(trim(name)) == 'spirit', 'Spirit',\r",
+				"    trim(name) == lower(trim(name)) || lower(trim(name)) == 'cooper-ford',\r",
+				"        reduce(split(initCap(trim(name)), '-'), '', #acc + '-' + upper(left(#item, 1)) + substring(#item, 2), substring(#result, 2)),\r",
+				"    replace(trim(name), '&amp;', '&')\r",
+				"),",
+				"          nationality = iif(\r",
+				"    isNull(nationality) || trim(nationality) == '' || upper(trim(nationality)) == 'NULL',\r",
+				"    toString(null()),\r",
+				"    initCap(trim(nationality))\r",
+				"),",
+				"          url = trim(url)) ~> derivedColumn1",
+				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          constructorId as string,",
+				"          constructorRef as string,",
+				"          name as string,",
+				"          nationality as string,",
+				"          url as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          constructorId,",
+				"          constructorRef,",
+				"          name,",
+				"          nationality,",
+				"          url",
+				"     )) ~> sink1"
+			]
+		}
+	}
+}
