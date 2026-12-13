@@ -1,0 +1,16 @@
+{
+	"name": "adf-formula-uno-us-8846535",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "dd334ddf-13bf-4b2b-a414-d16b2ffd42fc",
+		"tenantId": "cc28633f-12b8-46cb-bc15-951dae239b4d"
+	}
+}
