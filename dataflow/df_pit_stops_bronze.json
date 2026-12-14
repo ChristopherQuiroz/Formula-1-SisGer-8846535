@@ -27,6 +27,12 @@
 			"transformations": [
 				{
 					"name": "derivedColumn1"
+				},
+				{
+					"name": "select1"
+				},
+				{
+					"name": "aggregate1"
 				}
 			],
 			"scriptLines": [
@@ -49,7 +55,22 @@
 				"          time = trim(time),",
 				"          duration = toString(toInteger(trim(milliseconds)) / 1000.0, '0.000'),",
 				"          milliseconds = trim(milliseconds)) ~> derivedColumn1",
-				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"derivedColumn1 select(mapColumn(",
+				"          raceId,",
+				"          driverId,",
+				"          stop,",
+				"          lap,",
+				"          time,",
+				"          duration,",
+				"          milliseconds",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> select1",
+				"select1 aggregate(groupBy(raceId,",
+				"          driverId,",
+				"          stop),",
+				"     each(match(name != 'race_id' && name != 'driver_id' && name != 'stop_number'), $$ = first($$))) ~> aggregate1",
+				"aggregate1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
 				"          raceId as string,",
