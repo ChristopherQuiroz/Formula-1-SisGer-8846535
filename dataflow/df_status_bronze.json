@@ -42,8 +42,8 @@
 				"derivedColumn1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
-				"          status_id as integer,",
-				"          status_description as string",
+				"          statusId as string,",
+				"          status as string",
 				"     ),",
 				"     deletable:false,",
 				"     insertable:true,",
@@ -54,8 +54,8 @@
 				"     skipDuplicateMapOutputs: true,",
 				"     errorHandlingOption: 'stopOnFirstError',",
 				"     mapColumn(",
-				"          status_id = statusId,",
-				"          status_description = status",
+				"          statusId,",
+				"          status",
 				"     )) ~> sink1"
 			]
 		}

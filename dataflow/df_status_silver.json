@@ -9,7 +9,7 @@
 			"sources": [
 				{
 					"dataset": {
-						"referenceName": "df_status_bronze",
+						"referenceName": "status_csv",
 						"type": "DatasetReference"
 					},
 					"name": "source1"
@@ -31,13 +31,12 @@
 			],
 			"scriptLines": [
 				"source(output(",
-				"          status_id as integer,",
-				"          status_description as string",
+				"          statusId as string,",
+				"          status as string",
 				"     ),",
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
-				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     format: 'table') ~> source1",
+				"     ignoreNoFilesFound: false) ~> source1",
 				"source1 derive(status_id = toInteger(status_id)) ~> derivedColumn1",
 				"derivedColumn1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
