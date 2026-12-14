@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-formula-uno-us-8846535"
+		},
+		"saformulauno8846535_accountKey": {
+			"value": ""
+		},
+		"sqlformulauno8846535_password": {
+			"value": ""
+		},
+		"saformulauno8846535_properties_typeProperties_url": {
+			"value": "https://saformulauno8846535.dfs.core.windows.net/"
+		},
+		"sqlformulauno8846535_properties_typeProperties_server": {
+			"value": "sql-formula-uno-8846535.database.windows.net"
+		},
+		"sqlformulauno8846535_properties_typeProperties_database": {
+			"value": "formula_uno_db"
+		},
+		"sqlformulauno8846535_properties_typeProperties_userName": {
+			"value": "chrisquiroz"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}

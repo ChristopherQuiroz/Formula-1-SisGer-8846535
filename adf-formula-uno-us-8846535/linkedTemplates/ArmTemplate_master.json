@@ -1,0 +1,104 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "adf-formula-uno-us-8846535"
+		},
+		"saformulauno8846535_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'saformulauno8846535'"
+		},
+		"sqlformulauno8846535_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'sqlformulauno8846535'"
+		},
+		"saformulauno8846535_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://saformulauno8846535.dfs.core.windows.net/"
+		},
+		"sqlformulauno8846535_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "sql-formula-uno-8846535.database.windows.net"
+		},
+		"sqlformulauno8846535_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "formula_uno_db"
+		},
+		"sqlformulauno8846535_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "chrisquiroz"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "adf-formula-uno-us-8846535_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"saformulauno8846535_accountKey": {
+						"value": "[parameters('saformulauno8846535_accountKey')]"
+					},
+					"sqlformulauno8846535_password": {
+						"value": "[parameters('sqlformulauno8846535_password')]"
+					},
+					"saformulauno8846535_properties_typeProperties_url": {
+						"value": "[parameters('saformulauno8846535_properties_typeProperties_url')]"
+					},
+					"sqlformulauno8846535_properties_typeProperties_server": {
+						"value": "[parameters('sqlformulauno8846535_properties_typeProperties_server')]"
+					},
+					"sqlformulauno8846535_properties_typeProperties_database": {
+						"value": "[parameters('sqlformulauno8846535_properties_typeProperties_database')]"
+					},
+					"sqlformulauno8846535_properties_typeProperties_userName": {
+						"value": "[parameters('sqlformulauno8846535_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "adf-formula-uno-us-8846535_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'adf-formula-uno-us-8846535_ArmTemplate_0')]"
+			]
+		}
+	]
+}
