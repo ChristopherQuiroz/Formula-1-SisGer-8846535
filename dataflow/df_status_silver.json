@@ -37,7 +37,7 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false) ~> source1",
-				"source1 derive(status_id = toInteger(status_id)) ~> derivedColumn1",
+				"source1 derive(statusId = toInteger(statusId)) ~> derivedColumn1",
 				"derivedColumn1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
@@ -53,8 +53,8 @@
 				"     skipDuplicateMapOutputs: true,",
 				"     errorHandlingOption: 'stopOnFirstError',",
 				"     mapColumn(",
-				"          status_id,",
-				"          status_description",
+				"          status_id = statusId,",
+				"          status_description = status",
 				"     )) ~> sink1"
 			]
 		}
