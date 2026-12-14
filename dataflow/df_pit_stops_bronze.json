@@ -69,7 +69,7 @@
 				"select1 aggregate(groupBy(raceId,",
 				"          driverId,",
 				"          stop),",
-				"     each(match(name != 'race_id' && name != 'driver_id' && name != 'stop_number'), $$ = first($$))) ~> aggregate1",
+				"     each(match(name != 'raceId' && name != 'driverId' && name != 'stop'), $$ = first($$))) ~> aggregate1",
 				"aggregate1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
