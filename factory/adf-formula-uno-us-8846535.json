@@ -10,7 +10,7 @@
 	"location": "centralus",
 	"identity": {
 		"type": "SystemAssigned",
-		"principalId": "d9b40ae9-5075-4daa-8eda-a08c38cc787e",
+		"principalId": "e7c5a0a7-e3b7-4ff9-a7c2-1532065cd9d4",
 		"tenantId": "cc28633f-12b8-46cb-bc15-951dae239b4d"
 	}
 }
